@@ -1,0 +1,1086 @@
+/* ---------- 1. VARIABLES (mga kulay ug size nga balik-balikon gamiton) ---------- */
+:root {
+  --navy: #0b1f3a;
+  --royal: #174a7e;
+  --gold: #f4b942;
+  --white: #ffffff;
+  --gray: #f4f7fb;
+  --text: #22344d;
+  --shadow: 0 6px 22px rgba(11, 31, 58, 0.1);
+  --radius: 16px;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+  --nav-height: 72px;
+}
+
+/* ---------- 2. BASICS ---------- */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.65;
+}
+img,
+svg {
+  max-width: 100%;
+}
+a {
+  color: var(--royal);
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+}
+h3 {
+  font-size: 1.2rem;
+}
+p {
+  margin: 0 0 1em;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(1160px, 92%);
+  margin-inline: auto;
+}
+.center {
+  text-align: center;
+}
+
+/* "Skip to content" link: hidden hangtod i-tab sa keyboard user */
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 200;
+}
+.skip:focus {
+  left: 8px;
+}
+
+/* ---------- 3. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8em 1.6em;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-gold:hover {
+  background: #ffcb5c;
+}
+.btn-outline {
+  border-color: var(--white);
+  color: var(--white);
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+.btn-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn-navy:hover {
+  background: var(--royal);
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+.center-btns {
+  justify-content: center;
+}
+
+/* ---------- 4. NAVIGATION BAR ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s;
+}
+.nav.scrolled {
+  background: rgba(11, 31, 58, 0.88);
+  backdrop-filter: blur(10px);
+}
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+.brand:hover .logo {
+  transform: rotate(-8deg) scale(1.1);
+}
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  scroll-target-group: auto; /* CSS-only active link (Chrome/Edge 140+) */
+}
+.menu a:not(.btn) {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  position: relative;
+}
+/* Gold nga linya sa ilawom sa link, makita ra inig hover */
+.menu a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.menu a:not(.btn):hover,
+.menu a.active {
+  color: var(--gold);
+}
+.menu a:not(.btn):hover::after,
+.menu a.active::after {
+  transform: scaleX(1);
+}
+/* Active link gamit CSS ra (separate rule para dili mabalda ang uban kung dili supported) */
+.menu a:not(.btn):target-current {
+  color: var(--gold);
+}
+.menu a:not(.btn):target-current::after {
+  transform: scaleX(1);
+}
+.nav-cta {
+  margin-left: 10px;
+  padding: 0.6em 1.3em;
+}
+
+/* Hamburger button (phone ra) */
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 10px;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: var(--white);
+  margin: 5px 0;
+  border-radius: 2px;
+  transition: 0.25s;
+}
+.burger[aria-expanded="true"] span:nth-child(1),
+.nav:has(.burger:focus, .menu:focus-within) .burger span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.burger[aria-expanded="true"] span:nth-child(2),
+.nav:has(.burger:focus, .menu:focus-within) .burger span:nth-child(2) {
+  opacity: 0;
+}
+.burger[aria-expanded="true"] span:nth-child(3),
+.nav:has(.burger:focus, .menu:focus-within) .burger span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  background: var(--navy);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("pictures/final occ logo flip.png") center / cover no-repeat;
+  animation: kenburns 22s ease-in-out infinite alternate;
+  z-index: 0;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(11, 31, 58, 0.95) 28%, rgba(11, 31, 58, 0.6)),
+    radial-gradient(circle at 80% 20%, rgba(23, 74, 126, 0.55), transparent 60%);
+  z-index: 1;
+}
+.hero-in {
+  position: relative;
+  z-index: 3;
+  padding: 80px 0;
+}
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  max-width: 15ch;
+}
+.kicker {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 0.9rem;
+}
+.lead {
+  font-size: 1.2rem;
+  max-width: 56ch;
+  color: #dbe6f5;
+}
+.hero-in > * {
+  animation: rise 0.8s both;
+}
+.hero-in > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.hero-in > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+.hero-in > :nth-child(4) {
+  animation-delay: 0.36s;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12) translateX(-2%);
+  }
+}
+.hero .btn-gold {
+  animation: pulse 2.6s infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 185, 66, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(244, 185, 66, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 185, 66, 0);
+  }
+}
+
+/* ---------- 6. SECTIONS (gamit sa tanan) ---------- */
+.sec {
+  padding: clamp(60px, 9vw, 100px) 0;
+}
+.alt {
+  background: var(--gray);
+}
+.note {
+  color: #5b6b82;
+  font-size: 0.95rem;
+  margin-bottom: 2em;
+}
+.note.light {
+  color: #b9c8de;
+  margin: 24px 0 0;
+}
+/* Gold nga linya sa ilawom sa matag h2 */
+.sec h2 {
+  position: relative;
+  padding-bottom: 18px;
+}
+.sec h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--gold);
+  transform-origin: left;
+}
+.sec h2.center::after {
+  left: 50%;
+  margin-left: -36px;
+  transform-origin: center;
+}
+/* Default: makita na dayon (para dili mawala kung dili supported ang browser) */
+/* Kung supported, mo-draw inig scroll sa view */
+@supports (animation-timeline: view()) {
+  .sec h2::after {
+    animation: drawLine linear backwards;
+    animation-timeline: view();
+    animation-range: entry 20% entry 70%;
+  }
+}
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* About: picture sa wala, text sa tuo */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.photo {
+  min-height: 340px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px var(--navy);
+  display: flex;
+  background: var(--white);
+}
+.photo img {
+  border-radius: 5px;
+}
+
+/* ---------- 7. CARDS ---------- */
+.cards {
+  display: grid;
+  gap: 24px;
+}
+.c3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.c4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.c5 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.c5 .card:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.c5 .card:nth-child(n + 3) {
+  grid-column: span 2;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 0 10px #0b1f3a;
+  transition: 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 10px black;
+}
+.card p {
+  margin: 0;
+}
+.ico {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.card:hover .ico {
+  animation: pop 0.6s;
+  background: var(--royal);
+}
+@keyframes pop {
+  30% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+  60% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.why {
+  border-top: 4px solid var(--gold);
+  transition: border-color 0.3s;
+}
+.why:hover {
+  border-top-color: var(--royal);
+}
+
+/* News cards: picture sa taas, text sa ubos */
+.news {
+  padding: 10px 10px 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.news h3,
+.news p,
+.news time,
+.news .more {
+  margin-inline: 24px;
+}
+.news p {
+  margin-bottom: 18px;
+  flex: 1;
+}
+.news h3 {
+  margin-top: 0;
+}
+.prog-img {
+  margin-bottom: 20px;
+}
+.news time {
+  display: block;
+  font-size: 0.85rem;
+  color: #5b6b82;
+}
+.more {
+  font-weight: 700;
+  text-decoration: none;
+}
+.more:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+/* ---------- 8. ADMISSIONS ---------- */
+.admit {
+  background: var(--navy);
+  color: var(--white);
+  border-top: 6px solid var(--gold);
+}
+.admit h2 {
+  color: var(--white);
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.steps li {
+  position: relative;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(244, 185, 66, 0.35);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  transition: 0.25s;
+}
+.steps li:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  animation: pulse 2.8s infinite;
+}
+.steps li:nth-child(2) b {
+  animation-delay: 0.4s;
+}
+.steps li:nth-child(3) b {
+  animation-delay: 0.8s;
+}
+.steps li:nth-child(4) b {
+  animation-delay: 1.2s;
+}
+.steps p {
+  margin: 0;
+}
+@media (min-width: 1001px) {
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50px;
+    left: calc(22px + 44px + 8px);
+    right: calc(-24px - 14px);
+    border-top: 2px dashed rgba(244, 185, 66, 0.55);
+    pointer-events: none;
+  }
+}
+
+/* ---------- 9. CAMPUS GALLERY ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 190px;
+  gap: 16px;
+}
+.g-item {
+  position: relative;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--white);
+  font: 600 1rem var(--font-body);
+  text-align: left;
+  padding: 0;
+  box-shadow: var(--shadow);
+  background-size: cover;
+  background-position: center;
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s;
+}
+.g-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 16px 40px rgba(11, 31, 58, 0.35);
+}
+.g-item.big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.g-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s;
+}
+.g-item:hover::before {
+  transform: scale(1.12);
+}
+.g-item span {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 34px 16px 14px;
+  background: linear-gradient(transparent, rgba(11, 31, 58, 0.85));
+  transform: translateY(8px);
+  transition:
+    transform 0.35s,
+    padding 0.35s;
+}
+.g-item:hover span {
+  transform: none;
+  padding-top: 60px;
+}
+
+.f1 {
+  background-image: url("pictures/Campus Facilities.jpg");
+}
+.f2 {
+  background-image: url("pictures/classroom activities.jpg");
+}
+.f3 {
+  background-image: url("pictures/SBO.jpg");
+}
+.f4 {
+  background-image: url("pictures/Midnight Aloha Tropical Party Poster.png");
+}
+.f5 {
+  background-image: url("pictures/occ library.png");
+}
+.f6 {
+  background-image: url("pictures/community activities.jpg");
+}
+
+/* ---------- 10. LIGHTBOX (photo viewer) ---------- */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(5, 12, 24, 0.92);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.lb[hidden] {
+  display: none;
+}
+.lb figure {
+  margin: 0;
+  width: min(900px, 100%);
+}
+.lb-media {
+  aspect-ratio: 16/10;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.lb figcaption {
+  color: var(--white);
+  text-align: center;
+  margin-top: 14px;
+}
+.lb-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- 11. CONTACT ---------- */
+.cc {
+  text-align: center;
+  word-break: break-word;
+}
+.cc .ico {
+  margin-inline: auto;
+}
+.cc a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.cc a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 12. FOOTER ug BACK-TO-TOP ---------- */
+.foot {
+  background: var(--navy);
+  color: #c9d6ea;
+  padding-top: 60px;
+  font-size: 0.93rem;
+}
+.fgrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr 1.6fr;
+  gap: 32px;
+}
+.foot h4 {
+  color: var(--gold);
+  font-size: 1rem;
+}
+.foot a {
+  display: block;
+  color: #c9d6ea;
+  text-decoration: none;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+.foot a:hover {
+  color: var(--gold);
+}
+.foot .brand {
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: center;
+  display: flex;
+  width: fit-content;
+}
+.logofooter {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.foot .brand span {
+  line-height: 1.2;
+  font-size: 1.1rem;
+}
+.copy {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 44px;
+  padding: 20px;
+}
+.totop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 90;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.totop:hover {
+  transform: translateY(-4px);
+  background: #ffcb5c;
+}
+.totop[hidden] {
+  display: none;
+}
+
+/* Back-to-top: mugawas inig 600px scroll (CSS ra) */
+@supports (animation-timeline: scroll()) {
+  .totop[hidden] {
+    display: block; /* i-override ang hidden attribute */
+  }
+  .totop {
+    animation: showTop linear both;
+    animation-timeline: scroll(root);
+    animation-range: 540px 600px;
+  }
+}
+@keyframes showTop {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- 13. SCROLL REVEAL (CSS ra) ---------- */
+/* Makita na sa default, para dili mawala ang content kung dili supported ang browser */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Core values list sa Vision/Mission box */
+.mvv-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.mvv-list li {
+  margin-bottom: 10px;
+}
+
+/* =====================================================
+   PROGRAMS SECTION (5 cards)
+   ===================================================== */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+.program-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 0 10px var(--navy);
+}
+.program-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.program-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+.program-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(11, 31, 58, 0.18);
+}
+
+.pc-head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 170px;
+  border-bottom: 4px solid var(--gold);
+}
+.pc-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--navy);
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+.pc-logo {
+  width: 150px;
+  height: 150px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  object-fit: contain;
+}
+
+/* BSIT */
+.headIT {
+  background-image: linear-gradient(white, red);
+}
+.BSIT {
+  box-shadow: 0 0 10px red;
+}
+/* BSBA */
+.headBA {
+  background-image: linear-gradient(white, yellow);
+}
+.BSBA {
+  box-shadow: 0 0 10px yellow;
+}
+/* EDUC */
+.headED {
+  background-image: linear-gradient(white, blue);
+}
+.EDUC {
+  box-shadow: 0 0 10px blue;
+}
+
+.pc-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+.pc-dept {
+  margin: 0 0 6px;
+  color: var(--royal);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pc-body h3 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pc-major {
+  display: block;
+  margin-top: 6px;
+  color: var(--royal);
+  font-size: 1rem;
+}
+.pc-body p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.pc-body p strong {
+  color: var(--navy);
+}
+.pc-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.65em 1.5em;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+.pc-btn:hover {
+  background: var(--royal);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1000px) {
+  .programs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .program-card,
+  .program-card:nth-child(4),
+  .program-card:nth-child(5) {
+    grid-column: auto;
+  }
+  .program-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 14px);
+  }
+}
+@media (max-width: 640px) {
+  .programs-grid {
+    grid-template-columns: 1fr;
+  }
+  .program-card:last-child {
+    width: 100%;
+  }
+}
+
+/* ---------- 14. RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+  .c3,
+  .c4,
+  .steps,
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .burger {
+    display: block;
+  }
+  .menu {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--navy);
+    padding: 12px 4% 22px;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: 0.35s;
+  }
+  .menu.open,
+  .nav:has(.burger:focus, .menu:focus-within) .menu {
+    max-height: 80vh;
+    visibility: visible;
+    overflow: auto;
+  }
+  .menu a:not(.btn) {
+    padding: 12px;
+  }
+  .nav-cta {
+    margin: 10px 0 0;
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .c3,
+  .c4,
+  .c5,
+  .steps,
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+  .c5 .card:nth-child(n) {
+    grid-column: auto;
+  }
+  .gallery {
+    grid-auto-rows: 150px;
+    gap: 10px;
+  }
+  .g-item.big {
+    grid-row: span 1;
+  }
+  .btns .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+/* ---------- 15. LESS MOTION: tahuron ang setting sa bisita ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
